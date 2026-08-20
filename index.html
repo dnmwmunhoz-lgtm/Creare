@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creare Mimos Personalizados</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#fff}
+a{text-decoration:none;color:inherit}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #f0f0f0;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:18px;font-weight:600;color:#173404}
+.nav-logo span{font-size:11px;color:#639922;margin-left:4px;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:16px}
+.nav-links a{font-size:13px;color:#555;transition:color .15s}
+.nav-links a:hover{color:#27500A}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:500;transition:all .15s;cursor:pointer;border:none}
+.btn-primary{background:#27500A;color:#fff}
+.btn-primary:hover{background:#173404}
+.btn-outline{background:transparent;color:#27500A;border:1px solid #27500A}
+.btn-outline:hover{background:#EAF3DE}
+.btn-lg{padding:12px 24px;font-size:15px;border-radius:12px}
+.btn-white{background:#fff;color:#27500A;font-weight:600}
+.btn-white:hover{background:#EAF3DE}
+.hero{padding:120px 24px 72px;text-align:center;max-width:700px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#EAF3DE;color:#27500A;font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;margin-bottom:20px}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#639922}
+h1{font-size:clamp(28px,5vw,46px);font-weight:600;color:#173404;line-height:1.2;margin-bottom:16px}
+.hero-sub{font-size:16px;color:#555;line-height:1.6;margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.section{padding:64px 24px}
+.section-inner{max-width:1000px;margin:0 auto}
+.section-tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#639922;text-align:center;margin-bottom:10px}
+.section-title{font-size:28px;font-weight:600;color:#173404;text-align:center;margin-bottom:40px}
+.bg-light{background:#EAF3DE22}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.feat-card{background:#fff;border:1px solid #C0DD9760;border-radius:16px;padding:20px}
+.feat-icon{width:36px;height:36px;background:#EAF3DE;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px}
+.feat-title{font-size:14px;font-weight:600;color:#173404;margin-bottom:6px}
+.feat-desc{font-size:13px;color:#666;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.step{display:flex;gap:14px}
+.step-num{font-size:32px;font-weight:700;color:#EAF3DE;flex-shrink:0;line-height:1}
+.step-title{font-size:14px;font-weight:600;color:#173404;margin-bottom:6px}
+.step-desc{font-size:13px;color:#666;line-height:1.5}
+.depos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.depo{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px}
+.stars{color:#f59e0b;font-size:14px;margin-bottom:10px}
+.depo-text{font-size:13px;color:#555;line-height:1.5;font-style:italic;margin-bottom:12px}
+.depo-name{font-size:13px;font-weight:600;color:#173404}
+.depo-prod{font-size:11px;color:#639922}
+.cta-box{background:#173404;border-radius:24px;padding:48px 32px;text-align:center;max-width:500px;margin:0 auto}
+.cta-box h2{font-size:24px;font-weight:600;color:#fff;margin-bottom:10px}
+.cta-box p{color:#C0DD97;font-size:14px;margin-bottom:24px}
+footer{border-top:1px solid #f0f0f0;padding:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;color:#999;max-width:1000px;margin:0 auto}
+footer a{color:#999;transition:color .15s}
+footer a:hover{color:#27500A}
+.produtos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.prod-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .15s,box-shadow .15s;cursor:pointer}
+.prod-card:hover{border-color:#C0DD97;box-shadow:0 2px 12px #00000010}
+.prod-icon{width:48px;height:48px;min-width:48px;background:#EAF3DE;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.prod-title{font-size:14px;font-weight:600;color:#173404;margin-bottom:4px}
+.prod-desc{font-size:12px;color:#666;line-height:1.4;margin-bottom:8px}
+.prod-meta{display:flex;gap:10px;align-items:center}
+.prod-price{font-size:13px;font-weight:600;color:#27500A}
+.prod-prazo{font-size:11px;color:#999}
+.pedidos-list{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden}
+.pedido-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #f5f5f5;transition:background .1s}
+.pedido-row:last-child{border-bottom:none}
+.pedido-row:hover{background:#fafafa}
+.pedido-num{font-size:13px;font-weight:600;color:#173404}
+.pedido-prod{font-size:12px;color:#555;margin-top:2px}
+.pedido-date{font-size:11px;color:#999;margin-top:2px}
+.status{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.s-recebido{background:#dbeafe;color:#1e40af}
+.s-arte_criacao{background:#ede9fe;color:#5b21b6}
+.s-aguardando_aprovacao{background:#fef3c7;color:#92400e}
+.s-em_producao{background:#dcfce7;color:#166534}
+.s-enviado{background:#ccfbf1;color:#115e59}
+.s-entregue{background:#f3f4f6;color:#374151}
+.tl{padding:4px 0}
+.tl-step{display:flex;gap:12px;margin-bottom:2px}
+.tl-dot-wrap{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.tl-line{width:1px;flex:1;min-height:20px}
+.tl-done .tl-dot{background:#27500A;color:#fff}
+.tl-done .tl-line{background:#27500A}
+.tl-active .tl-dot{background:#639922;color:#fff;box-shadow:0 0 0 4px #EAF3DE}
+.tl-pending .tl-dot{background:#e5e7eb;color:#9ca3af}
+.tl-pending .tl-line{background:#e5e7eb}
+.tl-label{font-size:13px;font-weight:500;padding-top:5px}
+.tl-done .tl-label{color:#374151}
+.tl-active .tl-label{color:#27500A}
+.tl-pending .tl-label{color:#9ca3af}
+.page{display:none}
+.page.active{display:block}
+.detail-box{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;margin-bottom:16px}
+.detail-tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#639922;margin-bottom:10px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail-label{font-size:11px;color:#999;margin-bottom:2px}
+.detail-val{font-size:13px;color:#1a1a1a;font-weight:500}
+.back-link{font-size:13px;color:#27500A;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-bottom:16px}
+.back-link:hover{text-decoration:underline}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.metric{background:#fff;border:1px solid #eee;border-radius:12px;padding:16px}
+.metric-n{font-size:24px;font-weight:600;color:#173404}
+.metric-l{font-size:12px;color:#999;margin-top:2px}
+.alert-warn{background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:12px 16px;font-size:13px;color:#92400e;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:200px;background:#173404;padding:0;z-index:50;display:none}
+.sidebar.open{display:flex;flex-direction:column}
+.sidebar-logo{padding:20px;border-bottom:1px solid #27500A}
+.sidebar-logo p{color:#fff;font-weight:600}
+.sidebar-logo span{color:#639922;font-size:11px}
+.sidebar nav{flex:1;padding:12px}
+.sidebar nav a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:#C0DD97;font-size:13px;transition:all .15s;margin-bottom:2px}
+.sidebar nav a:hover{background:#27500A;color:#fff}
+.sidebar-footer{padding:16px;border-top:1px solid #27500A}
+.sidebar-footer a{color:#639922;font-size:12px}
+.admin-wrap{display:flex;min-height:100vh}
+.admin-content{flex:1;padding:24px;background:#f9fafb;min-height:100vh}
+@media(min-width:768px){.sidebar{display:flex;flex-direction:column}.admin-content{margin-left:200px}}
+h2.page-title{font-size:22px;font-weight:600;color:#173404;margin-bottom:6px}
+.sub{font-size:13px;color:#999;margin-bottom:20px}
+</style>
+</head>
+<body>
+
+<script>
+const WA = 'https://wa.me/5517?text='
+
+const PRODUTOS = [
+  {id:'1',nome:'Caneca personalizada',desc:'Com foto, frase, QR Code ou arte exclusiva.',cat:'Canecas',preco:45,prazo:2,emoji:'☕'},
+  {id:'2',nome:'Linha devocional',desc:'Canecas com versículos e arte religiosa.',cat:'Devocional',preco:48,prazo:2,emoji:'🙏'},
+  {id:'3',nome:'Kit presente completo',desc:'Caneca + card + embalagem especial.',cat:'Kits',preco:75,prazo:3,emoji:'🎁'},
+  {id:'4',nome:'Adesivos personalizados',desc:'Identidade visual e rótulos.',cat:'Adesivos',preco:25,prazo:2,emoji:'🏷️'},
+  {id:'5',nome:'Brindes corporativos',desc:'Personalizados com sua logomarca.',cat:'Corporativo',preco:40,prazo:5,emoji:'🏢'},
+]
+
+const PEDIDOS = [
+  {id:'p1',num:47,cliente:'Ana Silva',prod:'Caneca devocional',det:'Salmos 23:1, verde e dourado',status:'aguardando_aprovacao',valor:48,prazo:'18/12/2024',rastreio:'',data:'12/12/2024 14:32'},
+  {id:'p2',num:48,cliente:'Mariana Torres',prod:'Kit presente',det:'Aniversário, rosa e dourado',status:'em_producao',valor:75,prazo:'16/12/2024',rastreio:'',data:'11/12/2024 09:10'},
+  {id:'p3',num:46,cliente:'Ricardo Ferreira',prod:'Brindes x30',det:'Logo da empresa',status:'enviado',valor:1200,prazo:'',rastreio:'BR1234567890',data:'10/12/2024 16:45'},
+  {id:'p4',num:45,cliente:'Luciana Martins',prod:'Adesivos',det:'Logo + cores da marca',status:'entregue',valor:80,prazo:'',rastreio:'',data:'08/12/2024 11:20'},
+]
+
+const STATUS_LABEL = {recebido:'Recebido',arte_criacao:'Arte em criação',aguardando_aprovacao:'Aguardando aprovação',em_producao:'Em produção',enviado:'Enviado',entregue:'Entregue'}
+const STATUS_ORDER = ['recebido','arte_criacao','aguardando_aprovacao','em_producao','enviado','entregue']
+
+function badge(status){return`<span class="status s-${status}">${STATUS_LABEL[status]||status}</span>`}
+
+function timeline(status){
+  const idx=STATUS_ORDER.indexOf(status)
+  return STATUS_ORDER.map((s,i)=>{
+    const cls=i<idx?'tl-done':i===idx?'tl-active':'tl-pending'
+    const icon=i<idx?'✓':i===idx?'●':'○'
+    const line=i<STATUS_ORDER.length-1?`<div class="tl-line"></div>`:''
+    return`<div class="tl-step ${cls}"><div class="tl-dot-wrap"><div class="tl-dot">${icon}</div>${line}</div><div class="tl-label">${STATUS_LABEL[s]}</div></div>`
+  }).join('')
+}
+
+function navigate(page,data){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+  const el=document.getElementById(page)
+  if(!el)return
+  el.classList.add('active')
+  window.scrollTo(0,0)
+  if(data)render(page,data)
+}
+
+function render(page,data){
+  if(page==='produto-detail'){
+    const p=PRODUTOS.find(x=>x.id===data)
+    if(!p)return
+    const wa=WA+encodeURIComponent(`Olá! Vim pelo site e quero encomendar: ${p.nome}`)
+    document.getElementById('pd-content').innerHTML=`
+      <div class="back-link" onclick="navigate('catalogo')">← Catálogo</div>
+      <div style="background:#EAF3DE;border-radius:20px;padding:24px;margin-bottom:16px">
+        <div style="font-size:48px;text-align:center;margin-bottom:12px">${p.emoji}</div>
+        <h2 style="font-size:22px;font-weight:600;color:#173404;margin-bottom:6px">${p.nome}</h2>
+        <p style="font-size:14px;color:#27500A;line-height:1.6;margin-bottom:12px">${p.desc}</p>
+        <div style="display:flex;gap:16px"><span style="font-size:18px;font-weight:600;color:#173404">A partir de R$ ${p.preco}</span><span style="font-size:13px;color:#639922;align-self:center">Prazo: ${p.prazo} dias</span></div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-tag">Como pedir</div>
+        <p style="font-size:13px;color:#555;line-height:1.6;margin-bottom:16px">Clique abaixo para abrir o WhatsApp com a Débora. Informe o que você quer personalizar — foto, frase, cores, versículo — e ela cria a arte em até 24h para você aprovar.</p>
+        <a href="${wa}" target="_blank" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Pedir pelo WhatsApp →</a>
+        <p style="font-size:12px;color:#999;text-align:center;margin-top:10px">Resposta em até 2h · Arte em até 24h</p>
+      </div>`
+  }
+  if(page==='pedido-detail'){
+    const p=PEDIDOS.find(x=>x.id===data)
+    if(!p)return
+    const wa=WA+encodeURIComponent(`Olá! Tenho uma dúvida sobre o pedido #${p.num}`)
+    document.getElementById('ped-content').innerHTML=`
+      <div class="back-link" onclick="navigate('pedidos')">← Pedidos</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+        <h2 class="page-title" style="margin-bottom:0">Pedido #${p.num}</h2>${badge(p.status)}
+      </div>
+      <div class="detail-box">
+        <div class="detail-tag">Acompanhamento</div>
+        <div class="tl">${timeline(p.status)}</div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-tag">Detalhes</div>
+        <div class="detail-grid">
+          <div><div class="detail-label">Produto</div><div class="detail-val">${p.prod}</div></div>
+          <div><div class="detail-label">Personalização</div><div class="detail-val">${p.det}</div></div>
+          <div><div class="detail-label">Valor</div><div class="detail-val">R$ ${p.valor.toFixed(2)}</div></div>
+          ${p.prazo?`<div><div class="detail-label">Previsão</div><div class="detail-val">${p.prazo}</div></div>`:''}
+          ${p.rastreio?`<div class="detail-label" style="grid-column:1/-1">Rastreio: <a href="https://rastreamento.correios.com.br/app/index.php?objetos=${p.rastreio}" target="_blank" style="color:#27500A">${p.rastreio}</a></div>`:''}
+        </div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-tag">Falar com a Creare</div>
+        <a href="${wa}" target="_blank" class="btn btn-primary">Abrir WhatsApp →</a>
+      </div>`
+  }
+  if(page==='admin-pedido-detail'){
+    const p=PEDIDOS.find(x=>x.id===data)
+    if(!p)return
+    const wa=WA+encodeURIComponent(`Olá ${p.cliente}! Sobre o pedido #${p.num}`)
+    document.getElementById('apd-content').innerHTML=`
+      <div class="back-link" onclick="navigate('admin-pedidos')">← Todos os pedidos</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+        <h2 class="page-title" style="margin-bottom:0">#${p.num} — ${p.prod}</h2>${badge(p.status)}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+        <div class="detail-box" style="margin-bottom:0">
+          <div class="detail-tag">Cliente</div>
+          <div class="detail-val">${p.cliente}</div>
+        </div>
+        <div class="detail-box" style="margin-bottom:0">
+          <div class="detail-tag">Detalhes</div>
+          <div style="font-size:13px;color:#555">${p.det}</div>
+          <div style="font-size:14px;font-weight:600;color:#27500A;margin-top:6px">R$ ${p.valor.toFixed(2)}</div>
+          ${p.prazo?`<div style="font-size:12px;color:#999;margin-top:2px">Entrega: ${p.prazo}</div>`:''}
+          ${p.rastreio?`<div style="font-size:12px;color:#555;margin-top:2px">Rastreio: ${p.rastreio}</div>`:''}
+        </div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-tag">Status</div>
+        <div class="tl">${timeline(p.status)}</div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-tag">Falar com o cliente</div>
+        <a href="${wa}" target="_blank" class="btn btn-primary">Abrir WhatsApp →</a>
+      </div>`
+  }
+}
+
+function renderCatalogo(){
+  const cats=[...new Set(PRODUTOS.map(p=>p.cat))]
+  document.getElementById('cat-content').innerHTML=cats.map(cat=>`
+    <div style="margin-bottom:28px">
+      <p style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#639922;margin-bottom:10px">${cat}</p>
+      <div class="produtos-grid">
+        ${PRODUTOS.filter(p=>p.cat===cat).map(p=>`
+          <div class="prod-card" onclick="navigate('produto-detail','${p.id}')">
+            <div class="prod-icon">${p.emoji}</div>
+            <div>
+              <div class="prod-title">${p.nome}</div>
+              <div class="prod-desc">${p.desc}</div>
+              <div class="prod-meta">
+                <span class="prod-price">A partir de R$ ${p.preco}</span>
+                <span class="prod-prazo">Prazo: ${p.prazo}d</span>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('')
+}
+
+function renderPedidos(isAdmin){
+  const id=isAdmin?'admin-ped-list':'ped-list'
+  const destPage=isAdmin?'admin-pedido-detail':'pedido-detail'
+  const contentId=isAdmin?'apd-content':'ped-content'
+  document.getElementById(id).innerHTML=`<div class="pedidos-list">${PEDIDOS.map(p=>`
+    <div class="pedido-row" onclick="navigate('${destPage}','${p.id}')">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px"><span class="pedido-num">#${p.num}</span>${badge(p.status)}</div>
+        <div class="pedido-prod">${p.prod}</div>
+        <div class="pedido-date">${isAdmin?p.cliente+' · ':''}${p.data}</div>
+      </div>
+      <span style="color:#ccc;font-size:18px">›</span>
+    </div>`).join('')}</div>`
+}
+
+function renderAdmin(){
+  const ativos=PEDIDOS.filter(p=>!['entregue','cancelado'].includes(p.status))
+  const aguard=PEDIDOS.filter(p=>p.status==='aguardando_aprovacao')
+  const fat=PEDIDOS.reduce((s,p)=>s+p.valor,0)
+  document.getElementById('admin-metrics').innerHTML=`
+    <div class="metric"><div class="metric-n">${ativos.length}</div><div class="metric-l">Pedidos ativos</div></div>
+    <div class="metric"><div class="metric-n">${PEDIDOS.length}</div><div class="metric-l">Total de pedidos</div></div>
+    <div class="metric"><div class="metric-n">${aguard.length}</div><div class="metric-l">Aguard. aprovação</div></div>
+    <div class="metric"><div class="metric-n">R$ ${fat.toLocaleString('pt-BR')}</div><div class="metric-l">Faturamento</div></div>`
+  document.getElementById('admin-alert').innerHTML=aguard.length>0
+    ?`<div class="alert-warn">⚠️ ${aguard.length} pedido(s) aguardando aprovação do cliente</div>`
+    :''
+  renderPedidos(true)
+}
+
+window.addEventListener('load',()=>{
+  renderCatalogo()
+  renderPedidos(false)
+  renderAdmin()
+})
+</script>
+
+<!-- NAV PRINCIPAL -->
+<nav class="nav" id="main-nav">
+  <a class="nav-logo" href="#" onclick="navigate('home');return false">Creare <span>mimos</span></a>
+  <div class="nav-links">
+    <a href="#" onclick="navigate('catalogo');return false">Catálogo</a>
+    <a href="#" onclick="navigate('pedidos');return false">Pedidos</a>
+    <a href="https://wa.me/5517?text=Ol%C3%A1!+Vim+pelo+site+da+Creare." target="_blank" class="btn btn-primary">Pedir agora</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="badge"><span class="badge-dot"></span>Mimos personalizados feitos com carinho</div>
+    <h1>Presentes que emocionam,<br>memórias que ficam</h1>
+    <p class="hero-sub">Canecas, brindes e mimos personalizados para sua marca ou para quem você ama.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5517?text=Ol%C3%A1!+Vim+pelo+site+da+Creare+e+quero+fazer+um+pedido." target="_blank" class="btn btn-primary btn-lg">Pedir pelo WhatsApp →</a>
+      <a href="#" onclick="navigate('catalogo');return false" class="btn btn-outline btn-lg">Ver catálogo</a>
+    </div>
+  </div>
+
+  <div class="section bg-light">
+    <div class="section-inner">
+      <p class="section-tag">Por que a Creare</p>
+      <h2 class="section-title">Feito diferente desde o início</h2>
+      <div class="grid-4">
+        <div class="feat-card"><div class="feat-icon">🎨</div><div class="feat-title">Arte exclusiva</div><div class="feat-desc">Cada peça é única, criada especialmente para você.</div></div>
+        <div class="feat-card"><div class="feat-icon">⚡</div><div class="feat-title">Entrega rápida</div><div class="feat-desc">Arte em até 24h e produção em até 48h após aprovação.</div></div>
+        <div class="feat-card"><div class="feat-icon">💬</div><div class="feat-title">Atendimento humano</div><div class="feat-desc">Direto com a Débora, sem robô, sem fila de espera.</div></div>
+        <div class="feat-card"><div class="feat-icon">⭐</div><div class="feat-title">5 estrelas</div><div class="feat-desc">Centenas de clientes satisfeitos e pedidos entregues.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-inner">
+      <p class="section-tag">Como funciona</p>
+      <h2 class="section-title">Do pedido à entrega em 4 passos</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div><div class="step-title">Você manda o que quer</div><div class="step-desc">Foto, frase, versículo. Pelo WhatsApp, sem formulário.</div></div></div>
+        <div class="step"><div class="step-num">02</div><div><div class="step-title">Débora cria a arte</div><div class="step-desc">Em até 24h você recebe a arte para aprovar.</div></div></div>
+        <div class="step"><div class="step-num">03</div><div><div class="step-title">Aprovação e produção</div><div class="step-desc">Arte aprovada, pedido entra em produção. Prazo: 48h.</div></div></div>
+        <div class="step"><div class="step-num">04</div><div><div class="step-title">Entrega na sua porta</div><div class="step-desc">Correios para todo o Brasil ou retirada.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section bg-light">
+    <div class="section-inner">
+      <p class="section-tag">Avaliações</p>
+      <h2 class="section-title">O que dizem nossos clientes</h2>
+      <div class="depos">
+        <div class="depo"><div class="stars">★★★★★</div><p class="depo-text">"Minha mãe chorou de emoção com o QR Code da mensagem de voz!"</p><div class="depo-name">Ana Paula M.</div><div class="depo-prod">Caneca devocional</div></div>
+        <div class="depo"><div class="stars">★★★★★</div><p class="depo-text">"30 canecas no prazo, qualidade impecável e atendimento perfeito."</p><div class="depo-name">Ricardo F.</div><div class="depo-prod">Brindes corporativos</div></div>
+        <div class="depo"><div class="stars">★★★★★</div><p class="depo-text">"Arte ficou exatamente como pedi. Vou comprar muito mais!"</p><div class="depo-name">Silmara T.</div><div class="depo-prod">Linha devocional</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-inner">
+      <div class="cta-box">
+        <h2>Pronta pra criar algo especial</h2>
+        <p>Resposta rápida · Sem compromisso · Feito com carinho</p>
+        <a href="https://wa.me/5517?text=Ol%C3%A1!+Vim+pelo+site+da+Creare." target="_blank" class="btn btn-white btn-lg">Fazer meu pedido →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2024 Creare Mimos Personalizados · Débora Munhoz</span>
+    <div style="display:flex;gap:16px">
+      <a href="#" onclick="navigate('politica');return false">Política de Privacidade</a>
+      <a href="https://instagram.com/creare_criatividade" target="_blank">Instagram</a>
+    </div>
+  </footer>
+</div>
+
+<!-- CATÁLOGO -->
+<div id="catalogo" class="page">
+  <div style="background:#fff;border-bottom:1px solid #f0f0f0;padding:14px 24px;display:flex;align-items:center;gap:12px;margin-top:60px">
+    <span class="back-link" onclick="navigate('home')" style="margin-bottom:0">← Início</span>
+    <span style="color:#ddd">|</span><span style="font-size:13px;font-weight:500;color:#173404">Catálogo</span>
+  </div>
+  <div style="max-width:900px;margin:0 auto;padding:32px 24px">
+    <h2 class="page-title">Catálogo</h2>
+    <p class="sub">Escolha o produto e personalize do seu jeito</p>
+    <div id="cat-content"></div>
+  </div>
+</div>
+
+<!-- PRODUTO DETALHE -->
+<div id="produto-detail" class="page">
+  <div style="background:#fff;border-bottom:1px solid #f0f0f0;padding:14px 24px;margin-top:60px">
+    <span class="back-link" onclick="navigate('catalogo')" style="margin-bottom:0">← Catálogo</span>
+  </div>
+  <div style="max-width:600px;margin:0 auto;padding:32px 24px" id="pd-content"></div>
+</div>
+
+<!-- PEDIDOS -->
+<div id="pedidos" class="page">
+  <div style="background:#fff;border-bottom:1px solid #f0f0f0;padding:14px 24px;display:flex;align-items:center;gap:12px;margin-top:60px">
+    <span class="back-link" onclick="navigate('home')" style="margin-bottom:0">← Início</span>
+    <span style="color:#ddd">|</span><span style="font-size:13px;font-weight:500;color:#173404">Pedidos</span>
+  </div>
+  <div style="max-width:700px;margin:0 auto;padding:32px 24px">
+    <h2 class="page-title">Pedidos</h2>
+    <p class="sub">Acompanhe o status dos seus pedidos</p>
+    <div id="ped-list"></div>
+  </div>
+</div>
+
+<!-- PEDIDO DETALHE -->
+<div id="pedido-detail" class="page">
+  <div style="background:#fff;border-bottom:1px solid #f0f0f0;padding:14px 24px;margin-top:60px">
+    <span class="back-link" onclick="navigate('pedidos')" style="margin-bottom:0">← Pedidos</span>
+  </div>
+  <div style="max-width:700px;margin:0 auto;padding:32px 24px" id="ped-content"></div>
+</div>
+
+<!-- POLÍTICA -->
+<div id="politica" class="page">
+  <div style="background:#fff;border-bottom:1px solid #f0f0f0;padding:14px 24px;margin-top:60px">
+    <span class="back-link" onclick="navigate('home')" style="margin-bottom:0">← Início</span>
+  </div>
+  <div style="max-width:640px;margin:0 auto;padding:40px 24px">
+    <p style="font-size:11px;color:#999;margin-bottom:8px">Última atualização: dezembro de 2024</p>
+    <h2 class="page-title" style="font-size:28px;margin-bottom:28px">Política de Privacidade</h2>
+    <div style="space-y:20px">
+      ${[['1. Quem somos','Débora Munhoz, responsável pela marca Creare Mimos Personalizados. Contato: crearemimospersonalizados@gmail.com'],
+         ['2. Dados coletados','Nome e telefone informados pelo WhatsApp para atendimento de pedidos.'],
+         ['3. Uso dos dados','Exclusivamente para execução e comunicação sobre os pedidos realizados.'],
+         ['4. Compartilhamento','Não vendemos dados. Compartilhamos apenas com transportadoras para entrega.'],
+         ['5. Seus direitos (LGPD)','Você pode solicitar acesso, correção ou exclusão dos seus dados pelo e-mail acima.'],
+         ['6. Contato','crearemimospersonalizados@gmail.com · Resposta em até 5 dias úteis.']
+        ].map(([t,c])=>`<div style="margin-bottom:20px"><h3 style="font-size:15px;font-weight:600;color:#173404;margin-bottom:6px">${t}</h3><p style="font-size:13px;color:#555;line-height:1.6">${c}</p></div>`).join('')}
+    </div>
+  </div>
+  <footer style="border-top:1px solid #f0f0f0;padding:20px;text-align:center;font-size:13px;color:#999">© 2024 Creare Mimos Personalizados</footer>
+</div>
+
+<!-- ADMIN -->
+<div id="admin-wrap" class="page">
+  <div class="admin-wrap">
+    <div class="sidebar open">
+      <div class="sidebar-logo"><p>Creare</p><span>Painel Admin</span></div>
+      <nav>
+        <a href="#" onclick="showAdmin('dashboard');return false">📊 Dashboard</a>
+        <a href="#" onclick="showAdmin('pedidos');return false">📦 Pedidos</a>
+        <a href="#" onclick="showAdmin('produtos');return false">🏷️ Produtos</a>
+      </nav>
+      <div class="sidebar-footer"><a href="#" onclick="navigate('home');return false">← Ver site</a></div>
+    </div>
+    <div class="admin-content">
+      <div id="admin-dashboard">
+        <h2 class="page-title">Dashboard</h2>
+        <p class="sub">Visão geral da operação</p>
+        <div id="admin-alert"></div>
+        <div class="admin-grid" id="admin-metrics"></div>
+        <div style="background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden">
+          <div style="padding:14px 20px;border-bottom:1px solid #f5f5f5;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:14px;font-weight:500;color:#173404">Pedidos recentes</span>
+            <a href="#" onclick="showAdmin('pedidos');return false" style="font-size:12px;color:#27500A">Ver todos</a>
+          </div>
+          <div id="admin-ped-list"></div>
+        </div>
+      </div>
+      <div id="admin-pedidos" style="display:none">
+        <h2 class="page-title">Pedidos</h2>
+        <p class="sub">Todos os pedidos</p>
+        <div id="admin-ped-list2"></div>
+      </div>
+      <div id="admin-produtos" style="display:none">
+        <h2 class="page-title">Produtos</h2>
+        <p class="sub">Catálogo ativo</p>
+        <div style="background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden">
+          ${[{nome:'Caneca personalizada',cat:'Canecas',preco:45,prazo:2},{nome:'Linha devocional',cat:'Devocional',preco:48,prazo:2},{nome:'Kit presente completo',cat:'Kits',preco:75,prazo:3},{nome:'Adesivos personalizados',cat:'Adesivos',preco:25,prazo:2},{nome:'Brindes corporativos',cat:'Corporativo',preco:40,prazo:5}].map(p=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #f5f5f5"><div><div style="font-size:13px;font-weight:600;color:#173404">${p.nome}</div><div style="font-size:12px;color:#999;margin-top:2px">${p.cat} · ${p.prazo}d · R$ ${p.preco}</div></div><span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px">Ativo</span></div>`).join('')}
+        </div>
+      </div>
+      <div id="admin-pedido-detail-wrap" style="display:none">
+        <div id="apd-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showAdmin(section){
+  ['dashboard','pedidos','produtos','pedido-detail-wrap'].forEach(s=>{
+    const el=document.getElementById('admin-'+s)
+    if(el)el.style.display='none'
+  })
+  const el=document.getElementById('admin-'+section)
+  if(el)el.style.display='block'
+  if(section==='pedidos'){
+    const list=document.getElementById('admin-ped-list2')
+    if(list)list.innerHTML=document.getElementById('admin-ped-list')?.innerHTML||''
+  }
+}
+
+// Override navigate para admin-pedido-detail
+const origNavigate=navigate
+window.navigate=function(page,data){
+  if(page==='admin-pedido-detail'){
+    navigate('admin-wrap')
+    showAdmin('pedido-detail-wrap')
+    render('admin-pedido-detail',data)
+    return
+  }
+  origNavigate(page,data)
+  if(page==='admin-wrap')showAdmin('dashboard')
+}
+
+// Link admin discreto no footer
+document.querySelector('footer a[onclick*="politica"]').insertAdjacentHTML('afterend',
+  '<a href="#" onclick="navigate(\'admin-wrap\');return false" style="opacity:.4">Admin</a>')
+</script>
+
+</body>
+</html>
